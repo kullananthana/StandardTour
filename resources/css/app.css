@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+@layer base {
+  body {
+    @apply bg-white text-brandGray font-sans;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-bold text-brandPurple;
+  }
+}
+@layer components {
+  .btn-primary {
+    @apply bg-brandPurple text-white px-4 py-2 rounded-lg font-medium 
+           hover:bg-brandPink transition duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-brandPink text-white px-4 py-2 rounded-lg font-medium 
+           hover:bg-brandPurple transition duration-200;
+  }
+
+  .tour-card {
+    @apply bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100;
+  }
+  .tour-card img {
+    @apply w-full h-48 object-cover;
+  }
+  .tour-card-body {
+    @apply p-4 flex flex-col justify-between h-full;
+  }
+  .tour-card-title {
+    @apply text-lg font-semibold text-brandPurple mb-2;
+  }
+  .tour-card-price {
+    @apply text-xl font-bold text-brandPink mt-2;
+  }
+
+  .badge {
+    @apply inline-block px-2 py-1 text-xs font-semibold rounded-md;
+  }
+  .badge-hot {
+    @apply bg-brandPink text-white;
+  }
+
+  .sidebar {
+    @apply bg-white rounded-2xl shadow p-5 space-y-6 border border-gray-200;
+  }
+  .sidebar-section {
+    @apply border-b border-gray-200 pb-4 mb-4 last:border-0 last:pb-0 last:mb-0;
+  }
+  .sidebar-section-title {
+    @apply text-base font-bold text-brandPurple mb-3 flex items-center justify-between;
+  }
+  .filter-label {
+    @apply text-sm font-medium text-gray-700 block mb-1;
+  }
+  .filter-input {
+    @apply w-full border border-gray-300 rounded-xl px-3 py-2 text-sm 
+           focus:ring-2 focus:ring-brandPurple focus:outline-none;
+  }
+  .filter-select {
+    @apply w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white 
+           focus:ring-2 focus:ring-brandPurple focus:outline-none;
+  }
+  .filter-checkbox {
+    @apply flex items-center space-x-2 text-sm text-gray-600;
+  }
+
+  .filter-range {
+    @apply w-full accent-brandPurple;
+  }
+  .filter-price-text {
+    @apply text-sm text-gray-600 mt-2;
+  }
+
+  .hotel-stars {
+    @apply flex space-x-1 text-yellow-400 text-lg;
+  }
+
+  .meals-number {
+    @apply flex items-center space-x-2;
+  }
+}
+
+@layer utilities {
+  .text-brandPurple {
+    color: #9c3389;
+  }
+  .bg-brandPurple {
+    background-color: #9c3389;
+  }
+  .text-brandPink {
+    color: #e91e63;
+  }
+  .bg-brandPink {
+    background-color: #e91e63;
+  }
+  .text-brandGray {
+    color: #333333;
+  }
+
+  [x-cloak] { display: none !important; }
+}
