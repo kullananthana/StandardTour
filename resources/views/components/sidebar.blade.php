@@ -39,7 +39,7 @@
             </div>
         </div>
 
-        <h6 class="font-semibold">จุดหมายอื่น ๆ</h6>
+        <h5 class="font-bold text-lg text-brandGray">จุดหมายอื่น ๆ</h5>
         <div>
             <label class="block mb-1">ประเทศ</label>
             <div>
@@ -65,7 +65,7 @@
             </div>
         </div>
 
-        <h6 class="font-semibold">สนามบิน</h6>
+        <h5 class="font-bold text-lg text-brandGray">สนามบิน</h5>
         <div>
             <label class="block mb-1">สนามบินต้นทาง</label>
                 <div class="flex items-center border-b border-gray-300">
@@ -93,7 +93,7 @@
                 step: 1000
             }" class="space-y-3 w-full">
 
-            <h6 class="font-semibold">ราคา</h6>
+            <h5 class="font-bold text-lg text-brandGray">ราคา</h5>
 
             <div class="relative w-full h-6">
                 <div class="absolute top-1/2 -translate-y-1/2 w-full h-[6px] bg-gray-200 rounded"></div>
@@ -126,9 +126,8 @@
             </div>
         </div>
 
-
-        <h6 class="font-semibold">ระดับโรงแรม</h6>
-        <div class="flex space-x-1 text-yellow-500">
+        <h5 class="font-bold text-lg text-brandGray">ระดับโรงแรม</h5>
+        <div class="flex text-yellow-500 text-2xl">
             @for ($i = 1; $i <= 5; $i++)
                 <button type="button" data-value="{{ $i }}" class="star-filter">
                     ★
@@ -136,7 +135,7 @@
             @endfor
         </div>
 
-        <h6 class="font-semibold">มื้ออาหาร</h6>
+        <h5 class="font-bold text-lg text-brandGray">มื้ออาหาร</h5>
         <div class="flex items-center space-x-3">
             <i class="decrease bi bi-dash-circle-fill text-brandPurple"></i>
             <span id="mealCount">{{ request('meals', 2) }}</span>

@@ -143,13 +143,13 @@
                    @if(!empty($tour->flights) && count($tour->flights) > 0)
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         @foreach($tour->flights as $flight)
-                            <div class="border border-purple-400 rounded-lg shadow overflow-hidden">
+                            <div class="border border-brandPurple rounded-lg shadow overflow-hidden">
                                 
                                 <div class="flex items-center justify-between bg-white text-center font-semibold text-gray-800 px-6 py-3">
                                     <span class="text-lg font-bold">{{ $flight->depart_from }}</span>
-                                    <span class="flex items-center text-brandPurple text-xl">
-                                        <i class="bi bi-airplane"></i>
-                                    </span>
+                                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-current text-brandPurple border-brandPurple">
+                                        <i class="fa-solid fa-plane"></i>
+                                    </div>
                                     <span class="text-lg font-bold">{{ $flight->arrive_to }}</span>
                                 </div>
 
@@ -257,7 +257,11 @@
                                 @if($schedule->status === 'เต็ม')
                                     <span class="px-2 py-1 bg-gray-800 text-white text-xs rounded">เต็ม</span>
                                 @elseif($schedule->status === 'flash')
-                                    <span class="px-2 py-1 bg-pink-600 text-white text-xs rounded">FLASH SALE</span>
+                                    <span>
+                                        <img src="{{ asset('images/flashsale.png') }}" 
+                                            alt="flashsale Logo" 
+                                            class="h-5 inline-block align-middle">
+                                    </span>
                                 @else
                                     <span class="px-2 py-1 bg-green-500 text-white text-xs rounded">ว่าง</span>
                                 @endif
@@ -278,7 +282,7 @@
                                     {{ $schedule->remaining_seats == 0 ? 'text-red-500 font-bold' : 'text-gray-800' }}">
                                 {{ $schedule->remaining_seats }}
                             </td>
-                            <td class="p-3 flex justify-center gap-2">
+                            <td class="p-3 flex justify-end gap-2">
                                 @if($schedule->remaining_seats > 0)
                                     <a href="#"
                                     class="px-3 py-1 bg-red-500 shadow text-white rounded-full hover:bg-red-600 transition text-xs">
@@ -286,7 +290,7 @@
                                     </a>
                                 @endif
                                 <a href="https://line.me/R/ti/p/@yourlineid" target="_blank"
-                                class="px-3 py-1 bg-green-500 shadow text-white rounded-full hover:bg-green-600 transition text-xs flex items-end gap-1">
+                                class="justify-end text-right px-3 py-1 bg-green-500 shadow text-white rounded-full hover:bg-green-600 transition text-xs flex items-end gap-1">
                                     <i class="bi bi-line"></i> ติดต่อเรา
                                 </a>
                             </td>
@@ -341,61 +345,57 @@
             รายละเอียดโปรแกรมทัวร์
         </h2>
 
-        <div id="flipbook" 
-            class="shadow-lg border rounded-lg overflow-hidden"
-            style="width:900px; height:600px; margin:auto;">
-        </div>
+        <div id="flipbook" class="shadow-lg border rounded-lg overflow-hidden mx-auto" style="width: 900px; height: 600px;"></div>
 
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/4/turn.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/4.1.0/turn.min.js"></script>
 
-        <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const pdfUrl = "{{ asset('storage/' . $tour->program_pdf) }}";
+            <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const pdfUrl = "{{ asset($tour->program_pdf) }}";
 
-            pdfjsLib.GlobalWorkerOptions.workerSrc =
-                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+                pdfjsLib.GlobalWorkerOptions.workerSrc =
+                    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
 
-            pdfjsLib.getDocument(pdfUrl).promise.then(function(pdf) {
-                let renderTasks = [];
+                pdfjsLib.getDocument(pdfUrl).promise.then(function(pdf) {
+                    let renderPromises = [];
 
-                function renderPage(num) {
-                    return pdf.getPage(num).then(function(page) {
-                        let viewport = page.getViewport({ scale: 1.2 });
-                        let canvas = document.createElement("canvas");
-                        let context = canvas.getContext("2d");
-                        canvas.width = viewport.width;
-                        canvas.height = viewport.height;
+                    function renderPage(num) {
+                        return pdf.getPage(num).then(function(page) {
+                            let viewport = page.getViewport({ scale: 1.2 });
+                            let canvas = document.createElement("canvas");
+                            let context = canvas.getContext("2d");
+                            canvas.height = viewport.height;
+                            canvas.width = viewport.width;
 
-                        let renderContext = { canvasContext: context, viewport: viewport };
-
-                        return page.render(renderContext).promise.then(function() {
-                            let pageDiv = document.createElement("div");
-                            pageDiv.classList.add("page");
-                            pageDiv.appendChild(canvas);
-                            return pageDiv;
+                            let renderContext = { canvasContext: context, viewport: viewport };
+                            return page.render(renderContext).promise.then(function() {
+                                let pageDiv = document.createElement("div");
+                                pageDiv.classList.add("page");
+                                pageDiv.appendChild(canvas);
+                                return pageDiv;
+                            });
                         });
-                    });
-                }
+                    }
 
-                for (let i = 1; i <= pdf.numPages; i++) {
-                    renderTasks.push(renderPage(i));
-                }
+                    for (let i = 1; i <= pdf.numPages; i++) {
+                        renderPromises.push(renderPage(i));
+                    }
 
-                Promise.all(renderTasks).then(function(pages) {
-                    const flipbook = $("#flipbook");
-                    pages.forEach(p => flipbook.append(p));
+                    Promise.all(renderPromises).then(function(pages) {
+                        const flipbook = $("#flipbook");
+                        pages.forEach(p => flipbook.append(p));
 
-                    flipbook.turn({
-                        width: 900,
-                        height: 600,
-                        autoCenter: true,
-                        display: "double"
+                        flipbook.turn({
+                            width: 900,
+                            height: 600,
+                            autoCenter: true,
+                            display: 'double'
+                        });
                     });
                 });
             });
-        });
-        </script>
+            </script>
     </div>
 
     <div class="mt-12">
@@ -412,15 +412,5 @@
             @endforeach
         </div>
     </div>
-
-    <style>
-    #flipbook {
-        margin: auto;
-    }
-    #flipbook .page {
-        background: white;
-        box-shadow: 0 0 10px #ccc;
-    }
-    </style>
 </div>
 @endsection
