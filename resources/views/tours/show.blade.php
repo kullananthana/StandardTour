@@ -144,38 +144,30 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         @foreach($tour->flights as $flight)
                             <div class="border border-purple-400 rounded-lg shadow overflow-hidden">
-                                <!-- หัวกล่อง -->
-                                <div class="flex justify-between items-center bg-white text-center font-semibold text-gray-800 px-6 py-3">
+                                
+                                <div class="flex items-center justify-between bg-white text-center font-semibold text-gray-800 px-6 py-3">
                                     <span class="text-lg font-bold">{{ $flight->depart_from }}</span>
-                                    <span class="flex items-center text-brandPurple text-lg">
+                                    <span class="flex items-center text-brandPurple text-xl">
                                         <i class="bi bi-airplane"></i>
                                     </span>
                                     <span class="text-lg font-bold">{{ $flight->arrive_to }}</span>
                                 </div>
 
-                                <!-- เส้นคั่นสีม่วง -->
-                                <div class="flex justify-between items-center bg-brandPurple text-white text-sm font-semibold px-4 py-2">
-                                    <span>{{ $loop->first ? 'ไฟลท์ขาไป' : 'ไฟลท์ขากลับ' }}</span>
-                                    <div class="flex gap-8">
-                                        <span>เวลาออก</span>
-                                        <span>เวลาถึง</span>
+                                <div class="grid grid-cols-3 bg-brandPurple text-white text-sm font-semibold">
+                                    <div class="px-4 py-2 text-center">
+                                        {{ $loop->first ? 'ไฟลท์ขาไป' : 'ไฟลท์ขากลับ' }}
                                     </div>
+                                    <div class="px-4 py-2 text-center">เวลาออก</div>
+                                    <div class="px-4 py-2 text-center">เวลาถึง</div>
                                 </div>
 
-                                <!-- ข้อมูลไฟลท์ -->
                                 <div class="grid grid-cols-3 text-center text-sm py-4">
-                                    <div>
-                                        <div class="font-bold text-gray-800">{{ $flight->flight_code }}</div>
+                                    <div class="font-bold">{{ $flight->code }}</div>
+                                    <div class="font-bold text-gray-800">
+                                        {{ \Carbon\Carbon::parse($flight->depart_time)->format('H:i') }} น.
                                     </div>
-                                    <div>
-                                        <div class="font-bold text-gray-800">
-                                            {{ \Carbon\Carbon::parse($flight->depart_time)->format('H:i') }} น.
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="font-bold text-gray-800">
-                                            {{ \Carbon\Carbon::parse($flight->arrive_time)->format('H:i') }} น.
-                                        </div>
+                                    <div class="font-bold text-gray-800">
+                                        {{ \Carbon\Carbon::parse($flight->arrive_time)->format('H:i') }} น.
                                     </div>
                                 </div>
                             </div>
@@ -316,10 +308,10 @@
             </div>
             อัตราค่าบริการรวม
         </h2>
-        <ul class="space-y-2 text-gray-700 text-sm">
+        <ul class="space-y-2 text-gray-700 text-sm ml-[50px]">
             @foreach($tour->includeServices as $service)
                 <li class="flex items-start gap-2">
-                    <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                    <i class="bi bi-check-square-fill text-green-500"></i>
                     <span>{{ $service->service }}</span>
                 </li>
             @endforeach
@@ -334,10 +326,10 @@
             อัตราค่าบริการไม่รวม
         </h2>
 
-        <ul class="space-y-2 text-gray-700 text-sm">
+        <ul class="space-y-2 text-gray-700 text-sm ml-[50px]">
             @foreach($tour->excludeServices as $service)
                 <li class="flex items-start gap-2">
-                    <i class="fa-solid fa-xmark text-red-500 mt-1"></i>
+                    <i class="bi bi-x-square-fill text-red-500"></i>
                     <span>{{ $service->service }}</span>
                 </li>
             @endforeach

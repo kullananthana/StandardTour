@@ -43,6 +43,6 @@ class Tour extends Model
     }
     public function flights()
     {
-        return $this->hasMany(Flight::class, 'tour_id');
+        return $this->hasMany(Flight::class);
     }
 }
